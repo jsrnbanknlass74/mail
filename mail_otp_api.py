@@ -276,7 +276,7 @@ def send_mail():
         # =========================
         # SEND EMAIL
         # =========================
-        with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=80) as smtp:
 
             smtp.ehlo()
 
