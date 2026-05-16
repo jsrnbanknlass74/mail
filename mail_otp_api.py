@@ -175,6 +175,33 @@ def send_mail():
 </html>
 """, subtype="html")                             # HTML email content with OTP
     # Send Email
+    try:
+
+    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+
+        smtp.ehlo()
+
+        smtp.starttls()
+
+        smtp.ehlo()
+
+        smtp.login(SENDER_EMAIL, APP_PASSWORD)
+
+        smtp.send_message(msg)
+
+    return jsonify({
+        "status_code": "200",
+        "message": f"OTP sent successfully to {receiver_email}"
+    }), 200
+
+except Exception as e:
+
+    print("MAIL ERROR:", str(e))
+
+    return jsonify({
+        "status_code": "500",
+        "message": f"Failed to send OTP: {str(e)}"
+    }), 500
 #     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
 #         smtp.login(SENDER_EMAIL, APP_PASSWORD)
 #         smtp.send_message(msg)
@@ -196,12 +223,7 @@ def send_mail():
     #         "status_code": "500",
     #         "message": f"Failed to send OTP: {str(e)}"
     #     }), 500 
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
-    smtp.ehlo()
-    smtp.starttls()
-    smtp.ehlo()
-    smtp.login(SENDER_EMAIL, APP_PASSWORD)
-    smtp.send_message(msg)
+
 
 
 if __name__ == "__main__":
